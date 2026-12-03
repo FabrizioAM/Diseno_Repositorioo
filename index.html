@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Krio Edge · Monitoreo autónomo de cadena de frío para flotas N3</title>
+<style>
+:root {
+  --bg: #F4F9FB;
+  --surface: #FFFFFF;
+  --surface-alt: #EAF3F6;
+  --ink: #0C2533;
+  --muted: #496573;
+  --line: #CFE0E7;
+  --brand: #0B7A8E;
+  --brand-dark: #075E6E;
+  --brand-ink: #FFFFFF;
+  --ok: #15803D;
+  --ok-bg: #DCFCE7;
+  --warn: #B45309;
+  --warn-bg: #FEF3C7;
+  --danger: #B91C1C;
+  --danger-bg: #FEE2E2;
+  --radius: 12px;
+  --shadow: 0 8px 24px rgba(12, 37, 51, 0.07);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+:root[data-theme="dark"] {
+  --bg: #07151D;
+  --surface: #0E232E;
+  --surface-alt: #132F3D;
+  --ink: #E8F3F7;
+  --muted: #9CB8C4;
+  --line: #21404F;
+  --brand: #38BDD2;
+  --brand-dark: #25A0B5;
+  --brand-ink: #041D24;
+  --ok: #4ADE80;
+  --ok-bg: rgba(21, 128, 61, 0.22);
+  --warn: #FBBF24;
+  --warn-bg: rgba(180, 83, 9, 0.25);
+  --danger: #F87171;
+  --danger-bg: rgba(185, 28, 28, 0.25);
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.6 var(--font-sans);
+}
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--warn); outline-offset: 2px; }
+.skip {
+  position: absolute; left: -9999px; top: 8px;
+  background: var(--brand); color: var(--brand-ink);
+  padding: 8px 14px; border-radius: 6px; font-weight: 700;
+}
+.skip:focus { left: 12px; z-index: 999; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+/* Header */
+header.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; min-height: 68px;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  text-decoration: none; font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em;
+}
+.brand-mark {
+  width: 34px; height: 34px; border-radius: 9px;
+  background: var(--brand); color: var(--brand-ink);
+  display: grid; place-items: center; font-weight: 900; font-size: 1rem;
+}
+.brand span { color: var(--brand); }
+nav.main-nav { display: flex;
